@@ -48,7 +48,8 @@ function resolvePort(): number {
 }
 
 const PORT = resolvePort();
-const AI_MODEL = 'gemini-4-hydrogen';
+const AI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-4-helium';
+const AI_FALLBACK_MODEL = 'gemini-3.5-flash-lite';
 
 function isGeminiConfigured(): boolean {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -67,7 +68,7 @@ function getAiClient(): GoogleGenAI | null {
       headers: {
         'User-Agent': 'aistudio-build',
       },
-      timeout: 6000,
+      timeout: 15000,
       retryOptions: {
         attempts: 1,
       },
@@ -77,9 +78,9 @@ function getAiClient(): GoogleGenAI | null {
 
 function handleGeminiFallback(label: string, error: unknown): void {
   const msg = error instanceof Error ? error.message : String(error || '');
-  if (/429|rate limit|quota|resource_exhausted|timed out/i.test(msg)) {
-    geminiRateLimitedUntil = Date.now() + 2 * 60 * 1000;
-    console.warn(`[AI] ${label} unavailable (${msg.slice(0, 80)}); using fast deterministic engine for 2m.`);
+  if (/429|rate limit|quota|resource_exhausted/i.test(msg)) {
+    geminiRateLimitedUntil = Date.now() + 30 * 1000;
+    console.warn(`[AI] ${label} rate-limited (${msg.slice(0, 80)}); using fast deterministic engine for 30s.`);
     return;
   }
   console.warn(`[AI] ${label} fallback triggered:`, msg.slice(0, 220));
@@ -1569,20 +1570,33 @@ Explain why the correct answer holds, address the misconception behind the stude
               .join('\n')}`
           : '';
       const interaction = await withTimeout(
-        ai.interactions.create({
-          model: AI_MODEL,
-          store: false,
-          system_instruction:
-            'You are a fast, helpful university tutor inside ExamNexus AI. Help students deeply understand concepts clearly and concisely using course materials.',
-          generation_config: {
-            thinking_level: 'low',
-          },
-          input: `${contextBlock}${historyBlock}
+        ai.interactions
+          .create({
+            model: AI_MODEL,
+            store: false,
+            system_instruction:
+              'You are a fast, helpful university tutor inside ExamNexus AI. Help students deeply understand concepts clearly and concisely using course materials.',
+            generation_config: {
+              thinking_level: 'low',
+            },
+            input: `${contextBlock}${historyBlock}
 Student's priority topics: ${weakTopics.join(', ') || 'General revision'}
 Current student question: "${question}"
 Provide a clear, structured conceptual explanation with one concrete example and 2 self-check prompts. Stay concise (under 220 words).`,
-        }),
-        10000,
+          })
+          .catch(() =>
+            ai.interactions.create({
+              model: AI_FALLBACK_MODEL,
+              store: false,
+              system_instruction:
+                'You are a fast, helpful university tutor inside ExamNexus AI. Help students deeply understand concepts clearly and concisely using course materials.',
+              input: `${contextBlock}${historyBlock}
+Student's priority topics: ${weakTopics.join(', ') || 'General revision'}
+Current student question: "${question}"
+Provide a clear, structured conceptual explanation with one concrete example and 2 self-check prompts. Stay concise (under 220 words).`,
+            })
+          ),
+        15000,
         'Gemini assistant'
       );
 
