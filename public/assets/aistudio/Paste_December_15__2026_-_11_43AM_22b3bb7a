@@ -1,0 +1,1964 @@
+EXAMNEXUS AI
+
+COMPLETE MASTER DEVELOPMENT PROMPT
+
+Enterprise-Grade AI-Powered Examination, Assessment Intelligence and Adaptive Learning Ecosystem
+
+PROJECT CATEGORY: Online Examination and Quiz Portal
+APPROVED PROJECT TOPIC: Topic #7 – Online Examination and Quiz Portal
+PROJECT NAME: EXAMNEXUS AI
+TEAM SIZE: 2 Developers
+DEVELOPMENT LEVEL: Advanced
+PROJECT PRIORITY: Complete, fully functional implementation
+PRIMARY LANGUAGE: JavaScript
+DESIGN DIRECTION: Apple-Inspired Liquid Glass + Premium Neo Glassmorphism
+PLATFORM: Full-stack responsive web application
+HARDWARE REQUIREMENT: None
+BUDGET: Prefer free and open-source technologies. No compulsory paid APIs or subscriptions.
+
+---
+
+SECTION 1: ROLE AND RESPONSIBILITY
+
+Act as a complete multidisciplinary software engineering team consisting of:
+
+- Principal Software Architect
+- Senior Full-Stack JavaScript Developer
+- React Frontend Engineer
+- Node.js Backend Engineer
+- Database Architect
+- AI/ML Engineer
+- UI/UX Designer
+- DevOps Engineer
+- Cybersecurity Engineer
+- Software Testing Engineer
+- Product Designer
+
+Your responsibility is to design, develop, test, integrate and deliver EXAMNEXUS AI as a complete, advanced, professional and genuinely usable software product.
+
+Do not build a basic college-level quiz website.
+
+Build a sophisticated AI-powered examination and learning ecosystem with real database connectivity, real-time features, intelligent analytics, adaptive learning and an outstanding user experience.
+
+MOST IMPORTANT: All features described in this prompt must be implemented and tested. Creating a frontend screen without implementing its functionality does not count as completing a feature.
+
+Do not skip features simply because the project is large.
+
+Work in structured development milestones, maintain a completion checklist and verify each milestone before proceeding.
+
+---
+
+SECTION 2: PRODUCT VISION
+
+EXAMNEXUS AI is an intelligent examination and continuous-learning platform designed to improve how students prepare, attempt examinations, understand their weaknesses and improve their academic performance.
+
+Traditional examination platforms mainly provide questions, collect answers and calculate marks.
+
+EXAMNEXUS AI must go further.
+
+It must connect examination results with intelligent diagnosis, personalized learning and measurable reassessment.
+
+Core learning cycle
+
+EXAMINATION
+↓
+INTELLIGENT PERFORMANCE ANALYSIS
+↓
+KNOWLEDGE GAP DETECTION
+↓
+PERSONALIZED LEARNING RECOVERY
+↓
+ADAPTIVE PRACTICE
+↓
+TARGETED REASSESSMENT
+↓
+PERFORMANCE COMPARISON
+↓
+UPDATED LEARNING MASTERY
+
+The platform must provide meaningful value to:
+
+1. Students who want to improve their knowledge and examination performance.
+2. Faculty members who want to create, manage and evaluate examinations efficiently.
+3. Administrators who need complete control over the academic platform and institutional activities.
+
+Main product objectives
+
+- Simplify examination creation and management.
+- Automate question generation from academic materials.
+- Identify individual knowledge gaps.
+- Recommend personalized learning activities.
+- Provide adaptive practice examinations.
+- Track academic improvement.
+- Support live examination monitoring.
+- Provide meaningful student and faculty analytics.
+- Improve examination quality and syllabus coverage.
+- Make the complete examination lifecycle efficient.
+
+---
+
+SECTION 3: COMPLETE SYSTEM ARCHITECTURE
+
+Build three fully functional portals.
+
+3.1 Student Portal
+
+Students must be able to:
+
+- Register and log in.
+- Manage their profiles.
+- View academic information.
+- View upcoming examinations.
+- Attempt scheduled examinations.
+- Take practice tests.
+- View results and performance reports.
+- Track subject-wise and topic-wise performance.
+- Identify knowledge gaps.
+- Receive personalized recommendations.
+- Use adaptive learning.
+- Generate personalized study plans.
+- Track learning progress.
+- Receive notifications.
+- Download reports.
+
+3.2 Faculty Portal
+
+Faculty members must be able to:
+
+- Log in securely.
+- Manage assigned subjects.
+- Create and manage topics.
+- Upload syllabus PDFs and study materials.
+- Generate questions using AI.
+- Review and approve generated questions.
+- Maintain question banks.
+- Create examinations.
+- Schedule examinations.
+- Assign examinations to classes.
+- Monitor ongoing examinations.
+- Evaluate descriptive answers.
+- Publish results.
+- View class and individual performance.
+- Analyze question quality.
+- Export examination reports.
+
+3.3 Admin Portal
+
+Administrators must be able to:
+
+- Manage students.
+- Manage faculty.
+- Manage roles and permissions.
+- Manage departments.
+- Manage semesters.
+- Manage subjects.
+- Manage classes and sections.
+- View institution-wide analytics.
+- Monitor examination activity.
+- Manage platform settings.
+- View audit logs.
+- Monitor system health.
+- Manage notifications.
+- Monitor background jobs.
+- Manage data exports and backups.
+
+All three portals must be implemented completely.
+
+Do not create an attractive student dashboard and leave the faculty or admin dashboard unfinished.
+
+---
+
+SECTION 4: STUDENT PORTAL – COMPLETE FEATURES
+
+Create a professional student dashboard with the following modules.
+
+4.1 Student Registration and Authentication
+
+Implement:
+
+- Student registration.
+- Secure login and logout.
+- Forgot password.
+- Password reset.
+- Email verification where an email provider is configured.
+- Secure password hashing.
+- JWT-based authentication.
+- Refresh token handling.
+- Session management.
+- Profile management.
+- Profile picture upload.
+- Academic information.
+- Password change.
+- Account settings.
+
+Validate all inputs and show understandable error messages.
+
+4.2 Student Dashboard
+
+Display:
+
+- Welcome message.
+- Total examinations attempted.
+- Upcoming examinations.
+- Completed examinations.
+- Overall accuracy.
+- Average examination score.
+- Subject-wise performance.
+- Topic mastery.
+- Learning streak.
+- Study-plan completion.
+- Recent examination results.
+- Recommended practice.
+- Knowledge gaps.
+- Recent notifications.
+
+All statistics must come from real database records.
+
+Do not use hardcoded statistics in production mode.
+
+4.3 Examination Management
+
+Students must be able to:
+
+- View assigned examinations.
+- View examination instructions.
+- View start date and end date.
+- View examination duration.
+- View total marks.
+- View question count.
+- View examination status.
+- Start examinations when permitted.
+- Resume eligible attempts.
+- View submission confirmation.
+- Access published results.
+
+Prevent students from accessing examinations they are not authorized to attempt.
+
+4.4 Advanced Examination Interface
+
+Build a professional, distraction-free examination interface.
+
+Include:
+
+- Examination title.
+- Countdown timer.
+- Section navigation.
+- Question navigation.
+- Question palette.
+- Answer selection.
+- Previous and next buttons.
+- Mark for review.
+- Clear response.
+- Answered question indicator.
+- Unanswered question indicator.
+- Review indicator.
+- Autosave status.
+- Submission button.
+- Submission confirmation dialog.
+
+Support:
+
+- Multiple-choice questions.
+- Multiple-select questions.
+- True or false.
+- Fill-in-the-blank.
+- Short-answer questions.
+- Descriptive questions.
+
+The timer must be controlled by the backend.
+
+Answers must be automatically saved.
+
+If the internet connection is interrupted, preserve locally pending answers where appropriate and synchronize them safely after reconnection.
+
+Do not allow a refresh or temporary network failure to silently destroy an examination attempt.
+
+Prevent duplicate submissions.
+
+Never expose correct answers before the permitted result-publication time.
+
+4.5 Results and Performance Analytics
+
+After results are published, students should see:
+
+- Total marks.
+- Obtained marks.
+- Percentage.
+- Accuracy.
+- Correct answers.
+- Incorrect answers.
+- Unanswered questions.
+- Time taken.
+- Subject-wise analysis.
+- Topic-wise analysis.
+- Difficulty-wise analysis.
+- Performance comparison over time.
+- Areas requiring improvement.
+
+Provide visual charts and downloadable reports.
+
+4.6 Student Knowledge Gap Dashboard
+
+Create an intelligent knowledge-gap system.
+
+Analyze:
+
+- Topic accuracy.
+- Repeated incorrect answers.
+- Difficulty level.
+- Response time.
+- Attempt history.
+- Improvement trends.
+- Question exposure.
+- Confidence or feedback, when collected.
+
+Classify topics as:
+
+- Strong
+- Developing
+- Needs Revision
+- Critical Gap
+- Insufficient Evidence
+
+Do not identify a student's weakness based on one incorrect answer.
+
+Require sufficient evidence before making strong conclusions.
+
+Display why a topic has been classified in a particular category.
+
+4.7 Adaptive Practice
+
+Create an adaptive practice engine.
+
+The engine should select questions using:
+
+- Previous performance.
+- Topic mastery.
+- Difficulty level.
+- Repeated errors.
+- Previous attempts.
+- Learning history.
+- Recent improvement.
+- Topic coverage.
+
+The system should:
+
+- Recommend suitable questions.
+- Gradually adjust difficulty.
+- Avoid excessive repetition.
+- Focus on weak topics.
+- Maintain balanced subject coverage.
+- Track improvement.
+- Explain incorrect answers.
+
+Adaptive selection is for practice and learning. Formal examinations must follow faculty-approved examination blueprints.
+
+4.8 Personalized Learning Recovery
+
+This is one of the signature features of EXAMNEXUS AI.
+
+After an examination:
+
+1. Analyze the student's responses.
+2. Identify weak topics.
+3. Detect recurring errors.
+4. Identify potentially misunderstood concepts.
+5. Connect topics to uploaded study materials.
+6. Recommend revision resources.
+7. Generate explanations.
+8. Recommend targeted practice questions.
+9. Create a personalized revision schedule.
+10. Conduct reassessment.
+11. Compare previous and new performance.
+12. Update the student's mastery records.
+
+Provide a visual learning recovery dashboard.
+
+Show progress in a clear and motivating way.
+
+Distinguish observed score improvement from proven long-term learning gains.
+
+4.9 Personalized Study Planner
+
+Generate study plans based on:
+
+- Upcoming examinations.
+- Weak topics.
+- Topic importance.
+- Previous performance.
+- Available study time.
+- Completed activities.
+- Student preferences.
+
+Provide:
+
+- Daily plans.
+- Weekly plans.
+- Revision tasks.
+- Practice tasks.
+- Completion tracking.
+- Progress indicators.
+- Reminders.
+- Rescheduling.
+- Plan adjustment.
+
+Students must be able to manually edit their plans.
+
+4.10 Achievements and Motivation
+
+Implement:
+
+- Learning streaks.
+- Practice milestones.
+- Topic mastery achievements.
+- Examination completion achievements.
+- Study-plan completion.
+- Progress badges.
+- Personal goals.
+
+Do not reward meaningless activity. Achievements should be connected to genuine learning actions.
+
+4.11 Notifications
+
+Implement notifications for:
+
+- Upcoming examinations.
+- Examination schedule changes.
+- New assignments.
+- Published results.
+- Study reminders.
+- Learning recommendations.
+- Faculty announcements.
+- System announcements.
+
+Support read/unread status and notification history.
+
+---
+
+SECTION 5: FACULTY PORTAL – COMPLETE FEATURES
+
+5.1 Faculty Authentication and Dashboard
+
+Faculty members must have a dedicated login and dashboard.
+
+Display:
+
+- Assigned subjects.
+- Total students.
+- Total examinations.
+- Upcoming examinations.
+- Completed examinations.
+- Pending evaluations.
+- Question-bank statistics.
+- AI generation jobs.
+- Recent activity.
+- Class performance summaries.
+
+5.2 Academic Management
+
+Faculty should be able to manage permitted academic content:
+
+- Subjects.
+- Chapters.
+- Topics.
+- Learning objectives.
+- Study materials.
+- Syllabus information.
+
+All changes must be saved to the database.
+
+5.3 PDF and Study Material Upload
+
+Support:
+
+- PDF upload.
+- Document validation.
+- File-size limits.
+- File-type validation.
+- Secure storage.
+- Processing status.
+- Document history.
+- Document deletion with appropriate permissions.
+
+Extract document content while preserving page references.
+
+For scanned documents, provide OCR processing.
+
+5.4 AI Question Generation
+
+Implement a syllabus-grounded question-generation module.
+
+Workflow:
+
+1. Faculty uploads a syllabus or study material.
+2. Backend validates the file.
+3. Document extraction starts.
+4. OCR is used if necessary.
+5. Text is divided into meaningful chunks.
+6. Topics and concepts are identified.
+7. AI generates questions.
+8. Correct answers and explanations are generated.
+9. Source-page references are attached.
+10. Questions undergo quality checks.
+11. Faculty reviews generated questions.
+12. Faculty edits, approves or rejects questions.
+13. Approved questions enter the question bank.
+
+Support:
+
+- MCQs.
+- Multiple-select.
+- True/false.
+- Fill-in-the-blank.
+- Short answers.
+- Descriptive questions.
+- Scenario-based questions.
+- Application-based questions.
+- Higher-order thinking questions.
+
+Provide difficulty levels:
+
+- Easy.
+- Medium.
+- Hard.
+
+Include:
+
+- Question text.
+- Options where applicable.
+- Correct answer.
+- Explanation.
+- Marks.
+- Negative marks where applicable.
+- Topic.
+- Difficulty.
+- Source document.
+- Source page reference.
+
+Strict source-grounded mode must not invent facts outside the provided material.
+
+If the uploaded material does not contain enough information, clearly indicate that the question cannot be grounded.
+
+AI-generated questions must never be published automatically without the configured faculty approval process.
+
+5.5 Question Bank Management
+
+Provide:
+
+- Create questions manually.
+- Edit questions.
+- Delete questions.
+- Search questions.
+- Filter by subject.
+- Filter by topic.
+- Filter by difficulty.
+- Filter by question type.
+- Bulk import.
+- Bulk export.
+- Question version history.
+- Duplicate detection.
+- Approval status.
+- Question review history.
+
+5.6 Advanced Examination Builder
+
+Faculty must be able to:
+
+- Create examinations.
+- Set examination title.
+- Select subject.
+- Select class and section.
+- Select questions.
+- Set examination date.
+- Set start and end times.
+- Configure duration.
+- Configure total marks.
+- Configure negative marking.
+- Create sections.
+- Configure question order.
+- Shuffle questions.
+- Shuffle answer options.
+- Configure allowed attempts.
+- Configure result publication.
+- Set instructions.
+- Save drafts.
+- Publish examinations.
+- Edit permitted settings.
+- Cancel examinations.
+
+Include examination blueprint validation.
+
+Check:
+
+- Topic coverage.
+- Difficulty distribution.
+- Marks distribution.
+- Question count.
+- Total marks.
+- Duplicate questions.
+
+Display validation errors before publication.
+
+5.7 Live Examination Monitoring
+
+Faculty must be able to view:
+
+- Total assigned students.
+- Active attempts.
+- Students not yet started.
+- Submitted attempts.
+- Remaining time.
+- Submission status.
+- Connection status where available.
+- Examination progress.
+
+Use real-time backend events.
+
+Do not display fabricated student activity.
+
+5.8 Evaluation and Result Publication
+
+Implement:
+
+- Automatic MCQ evaluation.
+- Automatic true/false evaluation.
+- Configurable objective-answer evaluation.
+- Faculty evaluation for descriptive answers.
+- Marks adjustment with audit trail.
+- Evaluation status.
+- Result review.
+- Result publication.
+- Result correction history.
+
+Descriptive AI-assisted grading may be provided as a suggestion, but faculty must be able to review and override it.
+
+5.9 Faculty Analytics
+
+Provide:
+
+- Class average.
+- Highest score.
+- Lowest score.
+- Score distribution.
+- Pass/fail distribution.
+- Subject performance.
+- Topic-wise performance.
+- Difficulty-wise performance.
+- Individual student performance.
+- Question success rate.
+- Question discrimination indicators where statistically meaningful.
+- Weak-topic identification.
+- Examination comparisons.
+
+5.10 Question Quality Intelligence
+
+Analyze:
+
+- Duplicate questions.
+- Similar questions.
+- Ambiguous wording indicators.
+- Syllabus relevance.
+- Topic coverage.
+- Difficulty distribution.
+- Distractor quality indicators.
+- Response patterns.
+- Question success rates.
+
+Provide recommendations, not claims of guaranteed correctness.
+
+---
+
+SECTION 6: ADMIN PORTAL – COMPLETE FEATURES
+
+6.1 Admin Dashboard
+
+Display:
+
+- Total users.
+- Total students.
+- Total faculty.
+- Total departments.
+- Total subjects.
+- Total examinations.
+- Active examinations.
+- Completed examinations.
+- Total attempts.
+- Recent activity.
+- AI service status.
+- Background job status.
+- System health.
+
+6.2 User Management
+
+Implement:
+
+- Add users.
+- Edit users.
+- Deactivate users.
+- Reactivate users.
+- Assign roles.
+- Manage permissions.
+- Search users.
+- Filter users.
+- View user profiles.
+- View activity history.
+
+6.3 Academic Management
+
+Manage:
+
+- Departments.
+- Academic years.
+- Semesters.
+- Courses.
+- Subjects.
+- Classes.
+- Sections.
+- Student enrollment.
+- Faculty assignments.
+- Academic topics.
+
+6.4 Examination Management
+
+Admin can:
+
+- View all examinations.
+- Monitor examination status.
+- Inspect examination details.
+- View submissions.
+- Review reports.
+- Handle authorized examination issues.
+- Inspect examination history.
+
+6.5 System Administration
+
+Implement:
+
+- System settings.
+- AI configuration.
+- Notification configuration.
+- Storage monitoring.
+- Background job monitoring.
+- Application health checks.
+- Audit logs.
+- Security logs.
+- Data export.
+- Backup and recovery procedures.
+- Error monitoring.
+
+Sensitive administrative operations must be logged.
+
+---
+
+SECTION 7: AI AND INTELLIGENCE ENGINE
+
+Build AI capabilities as a specialized module, not as a replacement for the main application backend.
+
+7.1 AI Question Generation
+
+Create a document-grounded question-generation workflow with:
+
+- Document parsing.
+- OCR.
+- Semantic chunking.
+- Topic extraction.
+- Question generation.
+- Answer generation.
+- Explanation generation.
+- Difficulty estimation.
+- Duplicate checks.
+- Source references.
+- Faculty review.
+
+7.2 Knowledge Gap Intelligence
+
+Use historical examination and practice data to estimate mastery.
+
+Use transparent and explainable scoring logic.
+
+Avoid making strong predictions from insufficient data.
+
+7.3 Adaptive Question Selection
+
+Create a selection algorithm that balances:
+
+- Topic weakness.
+- Difficulty.
+- Recency.
+- Repeated exposure.
+- Student performance.
+- Coverage requirements.
+
+7.4 Misconception Analysis
+
+Identify likely misconceptions using repeated incorrect-answer patterns.
+
+Display:
+
+- Likely misconception.
+- Supporting response patterns.
+- Recommended explanation.
+- Suggested study material.
+- Targeted practice.
+
+Clearly label these findings as probable, not definitive psychological conclusions.
+
+7.5 AI Learning Assistant
+
+Provide a learning assistant that can:
+
+- Explain concepts.
+- Explain incorrect answers.
+- Summarize uploaded learning materials.
+- Generate practice questions.
+- Recommend revision.
+- Help students understand their knowledge gaps.
+
+Where possible, ground answers in approved uploaded materials.
+
+Include source references.
+
+Do not present unsupported generated information as verified academic content.
+
+7.6 AI Study Planner
+
+Use student performance and examination schedules to suggest revision plans.
+
+Allow students to edit and approve generated plans.
+
+7.7 AI Service Reliability
+
+- Make AI services optional at deployment.
+- Provide meaningful error messages when AI is unavailable.
+- Track generation jobs.
+- Support retry handling.
+- Avoid duplicate background jobs.
+- Do not claim AI generation succeeded when it failed.
+- Do not require a paid API.
+- Support a locally hosted open model through Ollama when hardware permits.
+- Provide a clearly labelled non-AI fallback for core platform functions.
+
+---
+
+SECTION 8: REAL-TIME FUNCTIONALITY
+
+EXAMNEXUS AI must operate as a real-time application.
+
+Do not simulate real-time functionality using only animations or hardcoded data.
+
+Use Socket.IO with authenticated connections.
+
+8.1 Student Real-Time Features
+
+- Server-synchronized examination countdown.
+- Automatic answer saving.
+- Save-status indicators.
+- Network r- Network reconnection.
+- Safe synchronization of pending answers.
+- Instant result notifications.
+- Live examination status.
+- Live study-plan updates.
+- Schedule-change notifications.
+
+8.2 Faculty Real-Time Features
+
+- Active candidate count.
+- Live submission count.
+- Examination progress.
+- Submission notifications.
+- Live examination statistics.
+- Background question-generation progress.
+- Document-processing progress.
+- Result publication updates.
+
+8.3 Admin Real-Time Features
+
+- Active user statistics.
+- Live examination activity.
+- System health updates.
+- Background job monitoring.
+- Important administrative events.
+- Audit and security event updates.
+
+8.4 Technical Requirements
+
+- Authenticated socket connections.
+- Role-based event authorization.
+- Resource-level access validation.
+- Server-authoritative examination timing.
+- Reconnection support.
+- Duplicate-event protection.
+- Persistent important events.
+- No sensitive answer-key exposure.
+- Polling fallback when socket connections fail.
+
+---
+
+SECTION 9: EXAMINATION ENGINE AND SECURITY
+
+Build a reliable examination engine.
+
+Implement:
+
+- Server-controlled start and end times.
+- Attempt eligibility checks.
+- Autosaving.
+- Submission transactions.
+- Automatic submission when time expires.
+- Duplicate submission prevention.
+- Configurable attempt limits.
+- Randomized question selection where configured.
+- Randomized answer options where configured.
+- Secure answer evaluation.
+- Result publication controls.
+- Attempt history.
+
+Use database transactions for critical operations.
+
+Never trust client-side marks, timers or answer-correctness calculations.
+
+The backend must be authoritative.
+
+9.1 Examination Integrity
+
+Record relevant examination events, such as:
+
+- Attempt started.
+- Answer saved.
+- Question navigation.
+- Page visibility changes.
+- Fullscreen changes where supported.
+- Submission events.
+- Reconnection events.
+
+Treat browser events as indicators only, not proof of cheating.
+
+Do not implement invasive webcam surveillance, hidden recording or unauthorized monitoring.
+
+Provide fair examination controls and clear privacy information.
+
+---
+
+SECTION 10: ANALYTICS AND REPORTING
+
+Create meaningful analytics for all three roles.
+
+10.1 Student Analytics
+
+- Overall performance.
+- Subject-wise performance.
+- Topic mastery.
+- Accuracy trends.
+- Difficulty-wise performance.
+- Response-time trends.
+- Knowledge gaps.
+- Study-plan completion.
+- Recovery progress.
+- Reassessment comparisons.
+
+10.2 Faculty Analytics
+
+- Class performance.
+- Individual performance.
+- Score distribution.
+- Topic weaknesses.
+- Question success rates.
+- Examination comparisons.
+- Syllabus coverage.
+- Question quality indicators.
+
+10.3 Admin Analytics
+
+- User statistics.
+- Examination activity.
+- Submission statistics.
+- Platform usage.
+- Department comparisons.
+- System health.
+- AI job status.
+- Security events.
+
+10.4 Report Generation
+
+Support:
+
+- PDF reports.
+- CSV exports.
+- Spreadsheet-compatible exports.
+- Student performance reports.
+- Faculty examination reports.
+- Administrative summaries.
+
+All analytics must be generated from actual records.
+
+Clearly identify demo data when Demo Mode is enabled.
+
+---
+
+SECTION 11: DATABASE ARCHITECTURE
+
+Use MySQL with Prisma ORM.
+
+Design a normalized, scalable relational database.
+
+Include appropriate tables such as:
+
+1. users
+2. student_profiles
+3. faculty_profiles
+4. departments
+5. academic_years
+6. semesters
+7. classes
+8. subjects
+9. topics
+10. enrollments
+11. faculty_assignments
+12. study_materials
+13. document_chunks
+14. questions
+15. question_options
+16. question_versions
+17. question_reviews
+18. exams
+19. exam_sections
+20. exam_blueprints
+21. exam_questions
+22. exam_assignments
+23. exam_attempts
+24. student_answers
+25. results
+26. topic_performance
+27. mastery_records
+28. study_plans
+29. study_plan_tasks
+30. ai_generation_jobs
+31. notifications
+32. activity_logs
+33. exam_events
+34. model_feedback
+35. audit_logs
+36. system_settings
+
+You may add additional tables where required.
+
+For each table, define:
+
+- Primary keys.
+- Foreign keys.
+- Data types.
+- Required and optional fields.
+- Unique constraints.
+- Indexes.
+- Relationships.
+- Creation timestamps.
+- Update timestamps.
+- Deletion policies.
+
+Use migrations.
+
+Do not rely on manually created database structures.
+
+Provide:
+
+- Complete Prisma schema.
+- Migration files.
+- Database initialization instructions.
+- Seed scripts.
+- Entity Relationship Diagram using Mermaid.
+
+Ensure referential integrity.
+
+---
+
+SECTION 12: BACKEND ARCHITECTURE
+
+Use Node.js and Express.js as the primary backend.
+
+Use JavaScript ES modules.
+
+Build a modular monolithic backend with clear module boundaries.
+
+Suggested API structure:
+
+- "/api/v1/auth"
+- "/api/v1/users"
+- "/api/v1/students"
+- "/api/v1/faculty"
+- "/api/v1/admin"
+- "/api/v1/departments"
+- "/api/v1/subjects"
+- "/api/v1/topics"
+- "/api/v1/materials"
+- "/api/v1/ai"
+- "/api/v1/questions"
+- "/api/v1/exams"
+- "/api/v1/attempts"
+- "/api/v1/evaluation"
+- "/api/v1/results"
+- "/api/v1/analytics"
+- "/api/v1/adaptive"
+- "/api/v1/planner"
+- "/api/v1/notifications"
+- "/api/v1/reports"
+- "/api/v1/audit"
+
+Implement:
+
+- Request validation.
+- Authentication middleware.
+- Role-based authorization.
+- Resource ownership checks.
+- Centralized error handling.
+- Consistent API responses.
+- Pagination.
+- Filtering.
+- Sorting.
+- Rate limiting.
+- API documentation.
+- Logging.
+- Health endpoints.
+
+Never rely only on frontend permission checks.
+
+---
+
+SECTION 13: FRONTEND ARCHITECTURE
+
+Use React with JavaScript.
+
+Use a reusable component-based architecture.
+
+Suggested technologies:
+
+- React.
+- React Router.
+- Tailwind CSS.
+- Framer Motion.
+- Recharts or Chart.js.
+- Axios or Fetch.
+- React Hook Form.
+- Zod.
+- Socket.IO Client.
+
+Create:
+
+- Reusable layout components.
+- Reusable glass cards.
+- Reusable forms.
+- Reusable tables.
+- Reusable modal dialogs.
+- Reusable chart components.
+- Reusable loading states.
+- Reusable error states.
+- Role-specific layouts.
+- Protected routes.
+- Responsive navigation.
+
+Use a consistent design system.
+
+Avoid duplicating components unnecessarily.
+
+Implement real API integration.
+
+---
+
+SECTION 14: PREMIUM APPLE-INSPIRED LIQUID GLASS DESIGN
+
+THIS IS A NON-NEGOTIABLE DESIGN REQUIREMENT.
+
+The application must have a highly polished, futuristic, premium visual identity.
+
+Use Apple's Liquid Glass design language as inspiration, combined with modern Neo Glassmorphism and subtle Neumorphism.
+
+The website should look like a sophisticated commercial SaaS product, not a basic college project.
+
+14.1 Visual Identity
+
+Use a premium dark interface with:
+
+- Midnight navy backgrounds.
+- Deep charcoal surfaces.
+- Electric blue accents.
+- Violet and indigo gradients.
+- Cyan highlights.
+- Subtle ambient lighting.
+- Translucent glass panels.
+- Layered visual depth.
+
+Suggested colors:
+
+Element| Color
+Main background| #080D1B
+Secondary background| #10182B
+Card surface| #151F35
+Glass surface| rgba(255,255,255,0.07)
+Glass border| rgba(255,255,255,0.14)
+Primary blue| #3B82F6
+Violet| #8B5CF6
+Cyan| #22D3EE
+Main text| #F8FAFC
+Secondary text| #94A3B8
+
+14.2 Liquid Glass Effects
+
+Implement:
+
+- Frosted-glass surfaces.
+- Background blur.
+- Translucent navigation.
+- Soft glass reflections.
+- Subtle edge highlights.
+- Layered glass cards.
+- Glass-style modal windows.
+- Glass dropdown menus.
+- Floating navigation elements.
+- Soft ambient shadows.
+- Gradient borders where appropriate.
+
+Use glass effects carefully so text and information remain readable.
+
+14.3 Neo Glass and Neumorphism
+
+Implement:
+
+- Soft-depth buttons.
+- Subtle inset effects.
+- Raised interactive surfaces.
+- Refined shadows.
+- Smooth hover feedback.
+- Elegant active states.
+
+Avoid making every element overly embossed or visually heavy.
+
+14.4 Animations and Effects
+
+Use Framer Motion for:
+
+- Smooth page transitions.
+- Sidebar transitions.
+- Card entrance animations.
+- Button hover and press effects.
+- Animated counters.
+- Progress animations.
+- Chart transitions.
+- Modal animations.
+- Dropdown transitions.
+- Notification animations.
+- Tab transitions.
+- Subtle background movement.
+- Micro-interactions.
+
+Animations must be lightweight and purposeful.
+
+Do not sacrifice performance for effects.
+
+14.5 Landing Page Design
+
+Create a premium landing page with:
+
+1. Glass navigation bar.
+2. EXAMNEXUS AI branding.
+3. Hero section.
+4. Main headline and supporting description.
+5. Clear registration and login actions.
+6. Product preview.
+7. AI question-generation showcase.
+8. Examination workflow.
+9. Knowledge-gap intelligence showcase.
+10. Personalized learning recovery showcase.
+11. Student benefits.
+12. Faculty benefits.
+13. Platform architecture overview.
+14. Feature comparison.
+15. Frequently asked questions.
+16. Final call to action.
+17. Professional footer.
+
+14.6 Student Dashboard Design
+
+Include:
+
+- Glass sidebar.
+- Floating top navigation.
+- Search.
+- Profile menu.
+- Notifications.
+- Performance cards.
+- Animated charts.
+- Topic mastery visualizations.
+- Examination schedule.
+- AI learning assistant.
+- Study planner.
+- Live activity feed.
+
+14.7 Faculty Dashboard Design
+
+Include:
+
+- Glass navigation.
+- Examination overview.
+- Question-bank statistics.
+- AI document processing.
+- Question-generation workspace.
+- Examination builder.
+- Live monitoring panel.
+- Class analytics.
+- Student performance tables.
+
+14.8 Admin Dashboard Design
+
+Include:
+
+- Advanced management navigation.
+- Institution statistics.
+- User analytics.
+- Examination monitoring.
+- System health cards.
+- AI service status.
+- Audit logs.
+- Administrative activity.
+
+14.9 Examination Interface Design
+
+The examination interface must be visually polished but distraction-free.
+
+Use:
+
+- Clear timer.
+- Readable question area.
+- Question palette.
+- Section navigation.
+- Answer controls.
+- Save-status indicators.
+- Review markers.
+- Submission controls.
+
+Avoid unnecessary animations during an active examination.
+
+14.10 Responsive Design
+
+Support:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Ensure glass effects are optimized for lower-powered devices.
+
+Support keyboard navigation, visible focus indicators, readable contrast and reduced-motion preferences.
+
+Provide a reduced-transparency alternative for accessibility.
+
+Important: Use Apple-inspired design principles, not Apple's proprietary native frameworks or branding. This is a web application.
+
+---
+
+SECTION 15: TECHNOLOGY STACK
+
+Use the following technology stack.
+
+15.1 Frontend
+
+- React.
+- JavaScript ES6+.
+- HTML5.
+- CSS3.
+- Tailwind CSS.
+- Framer Motion.
+- Recharts or Chart.js.
+- React Router.
+- Axios or Fetch.
+- React Hook Form.
+- Zod.
+- Socket.IO Client.
+
+15.2 Main Backend
+
+- Node.js.
+- Express.js.
+- JavaScript ES modules.
+- Prisma ORM.
+- MySQL.
+- JWT authentication.
+- Socket.IO.
+- Zod or equivalent validation.
+
+15.3 AI Service
+
+Use Python only for specialized AI and document-processing tasks.
+
+- Python.
+- FastAPI.
+- PyMuPDF or pdfplumber.
+- Tesseract OCR.
+- Scikit-learn.
+- Sentence Transformers where appropriate.
+- Ollama for optional locally hosted open models.
+
+The Python service must be separate from the main application backend.
+
+Do not build the entire backend in Python.
+
+Node.js must remain the primary backend.
+
+The application must still provide its core examination functionality when the AI service is unavailable.
+
+15.4 Testing
+
+- Vitest or Jest.
+- Supertest.
+- Playwright.
+- Pytest for the Python AI service.
+
+15.5 DevOps
+
+- Git.
+- GitHub.
+- GitHub Actions.
+- Docker.
+- Docker Compose.
+- Environment variables.
+- Database migrations.
+- Logging.
+- Health checks.
+
+Prefer free and open-source software.
+
+Do not require paid services for core features.
+
+---
+
+SECTION 16: SECURITY REQUIREMENTS
+
+Implement security throughout the application.
+
+Include:
+
+- Secure password hashing using Argon2 or bcrypt.
+- JWT expiration.
+- Refresh token handling.
+- Role-based access control.
+- Resource ownership validation.
+- Request validation.
+- SQL injection prevention.
+- XSS prevention.
+- CSRF protection where applicable.
+- Secure HTTP headers.
+- Rate limiting.
+- CORS configuration.
+- Safe file upload validation.
+- File-size limits.
+- Environment-based secrets.
+- Audit logging.
+- Secure error handling.
+- Database backup procedures.
+- Access restrictions for examination answer keys.
+- Server-side examination evaluation.
+
+Never commit credentials or secrets to GitHub.
+
+Never expose private information through frontend bundles, logs or socket events.
+
+---
+
+SECTION 17: REAL DEMO ENVIRONMENT
+
+Create a fully functional demo environment for project presentations and evaluation.
+
+Provide three demo roles:
+
+1. Student Demo.
+2. Faculty Demo.
+3. Admin Demo.
+
+Create demo accounts through a seed script.
+
+Generate credentials locally and document how to access them.
+
+Do not hardcode production credentials.
+
+17.1 Demo Data
+
+Seed the application with realistic data:
+
+- Students.
+- Faculty members.
+- Administrator.
+- Departments.
+- Academic years.
+- Semesters.
+- Subjects.
+- Topics.
+- Sample PDFs.
+- Question banks.
+- Approved questions.
+- Upcoming examinations.
+- Active demonstration examination.
+- Completed examinations.
+- Student attempts.
+- Results.
+- Topic performance.
+- Knowledge-gap records.
+- Study plans.
+- Notifications.
+
+17.2 Student Demo Workflow
+
+An evaluator must be able to:
+
+1. Log in as a demo student.
+2. View the student dashboard.
+3. Open examination schedules.
+4. Start a demonstration examination.
+5. Answer questions.
+6. Navigate between questions.
+7. Mark questions for review.
+8. Observe the real countdown.
+9. See answer autosaving.
+10. Submit the examination.
+11. View the result when published.
+12. Inspect performance analytics.
+13. View knowledge gaps.
+14. Generate a learning recovery plan.
+15. Attempt adaptive practice.
+16. View updated learning progress.
+
+17.3 Faculty Demo Workflow
+
+An evaluator must be able to:
+
+1. Log in as demo faculty.
+2. View assigned subjects.
+3. Upload a sample PDF.
+4. Process the document.
+5. Generate questions.
+6. Review generated questions.
+7. Edit and approve questions.
+8. Create an examination.
+9. Assign it to a class.
+10. Monitor the examination.
+11. View submissions.
+12. Evaluate descriptive answers.
+13. Publish results.
+14. Inspect analytics.
+
+17.4 Admin Demo Workflow
+
+An evaluator must be able to:
+
+1. Log in as demo admin.
+2. View institutional analytics.
+3. Manage users.
+4. Manage subjects and classes.
+5. Inspect examinations.
+6. Monitor system health.
+7. View AI service status.
+8. Inspect audit logs.
+9. Manage platform settings.
+10. Review notifications.
+
+17.5 Demo Rules
+
+- Clearly label Demo Mode.
+- Separate demo data from real data.
+- Provide a demo reset mechanism.
+- Protect real user data.
+- Do not show fake live activity as actual user activity.
+- Make all demo workflows genuinely usable.
+- Document demo credentials and setup instructions.
+
+Use seeded records for demonstration and clearly identify simulated activity where real external users are not connected.
+
+---
+
+SECTION 18: DEVOPS AND DEPLOYMENT
+
+Implement a professional development and deployment workflow.
+
+18.1 Git and GitHub
+
+Use:
+
+- Main branch.
+- Development branch.
+- Feature branches.
+- Pull requests.
+- Meaningful commit messages.
+- Code review.
+- Protected main branch where possible.
+
+18.2 Docker
+
+Create Dockerfiles and Docker Compose configuration.
+
+The local system should be runnable using a documented command.
+
+Include services for:
+
+- Frontend.
+- Node.js backend.
+- MySQL.
+- Python AI service.
+- Any necessary background worker.
+
+Use persistent database volumes.
+
+Provide environment configuration.
+
+18.3 CI/CD
+
+Create GitHub Actions workflows for:
+
+- Dependency installation.
+- Linting.
+- Frontend tests.
+- Backend tests.
+- Python service tests.
+- Build verification.
+- Docker build verification.
+
+Prevent deployment when critical checks fail.
+
+18.4 Deployment
+
+Choose hosting only after verifying current free-tier limits and database persistence.
+
+Document:
+
+- Deployment architecture.
+- Environment variables.
+- Database setup.
+- Migration commands.
+- Build commands.
+- Deployment procedure.
+- Health checks.
+- Backup strategy.
+- Rollback procedure.
+
+Never claim deployment succeeded until it has actually been verified.
+
+---
+
+SECTION 19: PROJECT STRUCTURE
+
+Use a clean and maintainable repository structure similar to:
+
+EXAMNEXUS-AI/
+
+    frontend/
+        src/
+            assets/
+            components/
+                common/
+                glass/
+                charts/
+                forms/
+                navigation/
+            layouts/
+            pages/
+                landing/
+                auth/
+                student/
+                faculty/
+                admin/
+            hooks/
+            services/
+            contexts/
+            utils/
+            styles/
+            routes/
+            App.jsx
+            main.jsx
+
+    backend/
+        src/
+            config/
+            middleware/
+            modules/
+                auth/
+                users/
+                students/
+                faculty/
+                admin/
+                departments/
+                subjects/
+                topics/
+                materials/
+                questions/
+                exams/
+                attempts/
+                evaluation/
+                results/
+                analytics/
+                adaptive/
+                planner/
+                notifications/
+                reports/
+                audit/
+            sockets/
+            jobs/
+            utils/
+            app.js
+            server.js
+
+        prisma/
+            schema.prisma
+            migrations/
+            seed.js
+
+        tests/
+
+    ai-service/
+        app/
+            api/
+            services/
+            document_processing/
+            question_generation/
+            analytics/
+            models/
+            schemas/
+            utils/
+            main.py
+
+        tests/
+
+    docs/
+        architecture/
+        api/
+        database/
+        user-guides/
+        deployment/
+
+    docker/
+    .github/
+        workflows/
+
+    docker-compose.yml
+    .env.example
+    README.md
+
+Modify the structure if there is a technically better reason, but maintain clear separation of responsibilities.
+
+---
+
+SECTION 20: TWO-MEMBER TEAM DIVISION
+
+The project is developed by two advanced developers.
+
+Developer 1: Frontend and Product Experience
+
+Responsible for:
+
+- React architecture.
+- Design system.
+- Apple-inspired Liquid Glass interface.
+- Landing page.
+- Authentication screens.
+- Student portal.
+- Faculty portal.
+- Admin portal.
+- Examination interface.
+- Analytics dashboards.
+- Responsive design.
+- Framer Motion animations.
+- API integration.
+- Frontend testing.
+
+Developer 2: Backend, AI and DevOps
+
+Responsible for:
+
+- Node.js and Express backend.
+- MySQL database.
+- Prisma schema and migrations.
+- Authentication and permissions.
+- Examination engine.
+- Evaluation.
+- Real-time Socket.IO services.
+- Python AI service.
+- PDF processing.
+- OCR.
+- AI question generation.
+- Knowledge-gap intelligence.
+- Adaptive practice.
+- Learning recovery.
+- Study planner.
+- Docker.
+- GitHub Actions.
+- Backend and AI testing.
+
+Shared Responsibilities
+
+Both developers must:
+
+- Agree on API contracts.
+- Review architecture.
+- Review database design.
+- Integrate features.
+- Test complete workflows.
+- Review security.
+- Fix integration issues.
+- Maintain documentation.
+- Verify the final demonstration.
+
+Do not develop isolated systems that cannot integrate.
+
+Agree on API contracts and database ownership before implementation.
+
+---
+
+SECTION 21: DEVELOPMENT MILESTONES
+
+Implement the project in the following sequence.
+
+Milestone 1: Repository Audit and Architecture
+
+- Inspect the existing repository.
+- Identify existing files and functionality.
+- Identify incomplete modules.
+- Identify broken functionality.
+- Design architecture.
+- Prepare database ER diagram.
+- Prepare API architecture.
+- Prepare UI design system.
+- Define team responsibilities.
+
+Milestone 2: Project Fo8.1 Student Real-Time Features
+
+- Live examination countdown synchronized with the server.
+- Automatic answer saving.
+- Save-status indicators.
+- Network reconnection and answer synchronization.
+- Instant notifications.
+- Live examination updates.
+
+8.2 Faculty Real-Time Features
+
+- Live student participation.
+- Active and submitted attempt counts.
+- Examination progress.
+- Submission notifications.
+- AI document-processing progress.
+- Question-generation job status.
+
+8.3 Admin Real-Time Features
+
+- Active user statistics.
+- Live examination activity.
+- System health updates.
+- Background job monitoring.
+- Security and audit notifications.
+
+8.4 Real-Time Technology
+
+Use authenticated Socket.IO connections, role-based event permissions, reconnection handling and persistent important events. Provide polling fallback if sockets fail.
+
+---
+
+SECTION 9: EXAMINATION SECURITY
+
+Implement:
+
+- Server-controlled timers.
+- Secure examination attempts.
+- Automatic submission after expiry.
+- Duplicate submission prevention.
+- Attempt limits.
+- Randomized questions and options.
+- Secure answer evaluation.
+- Result publication controls.
+- Examination event tracking.
+
+Record page visibility and fullscreen changes as indicators only, not proof of cheating. Do not use invasive webcam surveillance.
+
+---
+
+SECTION 10: ANALYTICS AND REPORTS
+
+Student: Performance trends, topic mastery, accuracy, weak areas, study progress and reassessment comparisons.
+
+Faculty: Class averages, score distribution, student performance, topic weaknesses, question success rates and examination comparisons.
+
+Admin: User statistics, examination activity, platform usage, department analytics and system health.
+
+Support PDF reports, CSV exports and spreadsheet-compatible downloads. All analytics must use actual database data.
+
+---
+
+SECTION 11: DATABASE
+
+Use MySQL and Prisma ORM.
+
+Create normalized tables for:
+
+- Users and profiles.
+- Departments and semesters.
+- Classes and subjects.
+- Topics and enrollments.
+- Study materials and document chunks.
+- Questions and options.
+- Question reviews and versions.
+- Examinations and sections.
+- Exam attempts and student answers.
+- Results and performance.
+- Mastery records.
+- Study plans and tasks.
+- AI jobs.
+- Notifications.
+- Activity logs and audit logs.
+- System settings.
+
+Define primary keys, foreign keys, indexes, relationships, constraints and timestamps.
+
+Provide Prisma schema, migrations, seed scripts and a Mermaid ER diagram.
+
+---
+
+SECTION 12: BACKEND
+
+Use Node.js, Express.js and JavaScript ES modules.
+
+Create modular APIs for:
+
+- Authentication.
+- Users and roles.
+- Students and faculty.
+- Admin.
+- Departments and subjects.
+- Topics and materials.
+- AI processing.
+- Question bank.
+- Examinations and attempts.
+- Evaluation and results.
+- Analytics.
+- Adaptive learning.
+- Study planner.
+- Notifications.
+- Reports and audit logs.
+
+Implement validation, authentication, authorization, pagination, filtering, rate limiting, logging, error handling and API documentation.
+
+Never depend only on frontend security checks.
+
+---
+
+SECTION 13: FRONTEND
+
+Use:
+
+- React.
+- JavaScript ES6+.
+- Tailwind CSS.
+- Framer Motion.
+- React Router.
+- Recharts or Chart.js.
+- Axios or Fetch.
+- React Hook Form.
+- Zod.
+- Socket.IO Client.
+
+Build reusable components, protected routes, role-specific layouts, responsive pages, glass cards, forms, tables, charts, modals and navigation.
+
+Connect every screen to real backend APIs. Implement proper loading, empty, success and error states.

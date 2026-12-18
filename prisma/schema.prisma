@@ -1,0 +1,305 @@
+// EXAMNEXUS AI — Normalized Relational Schema (MySQL / Prisma ORM)
+// Companion to live Firebase Firestore rules and Supabase PostgreSQL migration.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  student
+  faculty
+  admin
+}
+
+enum ExamDifficulty {
+  foundational
+  intermediate
+  advanced
+}
+
+enum ExamStatus {
+  draft
+  published
+  archived
+}
+
+enum QuestionType {
+  mcq
+  multi_select
+  true_false
+  fill_blank
+  short_answer
+  descriptive
+}
+
+enum QuestionDifficulty {
+  easy
+  medium
+  hard
+}
+
+enum BloomLevel {
+  remember
+  understand
+  apply
+  analyze
+  evaluate
+  create
+}
+
+enum AttemptStatus {
+  in_progress
+  submitted
+  graded
+}
+
+enum ProctorSeverity {
+  info
+  warning
+  critical
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique @db.VarChar(254)
+  passwordHash  String?        @db.VarChar(255)
+  displayName   String         @db.VarChar(120)
+  role          UserRole       @default(student)
+  department    String         @default("Computer Science") @db.VarChar(100)
+  isDemo        Boolean        @default(false)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  authoredExams Exam[]         @relation("ExamAuthor")
+  attempts      ExamAttempt[]
+  studyPlans    StudyPlan[]
+  materials     StudyMaterial[]
+  proctorLogs   ProctorLog[]
+  auditLogs     AuditLog[]
+  notifications Notification[] @relation("NotificationSender")
+
+  @@index([role])
+  @@index([department])
+}
+
+model Subject {
+  id          String          @id @default(cuid())
+  code        String          @unique @db.VarChar(32)
+  name        String          @db.VarChar(100)
+  department  String          @db.VarChar(100)
+  createdAt   DateTime        @default(now())
+
+  exams       Exam[]
+  materials   StudyMaterial[]
+}
+
+model Exam {
+  id                String         @id @default(cuid())
+  title             String         @db.VarChar(160)
+  subjectId         String?
+  subjectName       String         @db.VarChar(80)
+  description       String         @db.Text
+  durationMinutes   Int            @default(30)
+  passingScore      Int            @default(70)
+  difficulty        ExamDifficulty @default(intermediate)
+  status            ExamStatus     @default(draft)
+  shuffleQuestions  Boolean        @default(false)
+  shuffleOptions    Boolean        @default(false)
+  proctoringEnabled Boolean        @default(true)
+  negativeMarking   Decimal        @default(0.00) @db.Decimal(4, 2)
+  resultsPublished  Boolean        @default(true)
+  isDemo            Boolean        @default(false)
+  createdById       String
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  subject           Subject?       @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  createdBy         User           @relation("ExamAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  questions         Question[]
+  attempts          ExamAttempt[]
+  studyPlans        StudyPlan[]
+
+  @@index([status])
+  @@index([createdById])
+}
+
+model Question {
+  id                String             @id @default(cuid())
+  examId            String
+  prompt            String             @db.Text
+  type              QuestionType       @default(mcq)
+  optionsJson       Json?
+  correctIndex      Int                @default(-1)
+  correctIndices    Json?
+  correctAnswerText String             @db.Text
+  explanation       String             @db.Text
+  topic             String             @db.VarChar(100)
+  section           String             @default("Core Assessment") @db.VarChar(80)
+  difficulty        QuestionDifficulty @default(medium)
+  bloomLevel        BloomLevel         @default(apply)
+  points            Int                @default(10)
+  orderIndex        Int                @default(0)
+  aiGenerated       Boolean            @default(false)
+  sourceDocument    String?            @db.VarChar(160)
+  sourcePage        String?            @db.VarChar(40)
+  createdAt         DateTime           @default(now())
+
+  exam              Exam               @relation(fields: [examId], references: [id], onDelete: Cascade)
+  attemptAnswers    AttemptAnswer[]
+
+  @@index([examId, orderIndex])
+  @@index([topic])
+}
+
+model ExamAttempt {
+  id                   String          @id @default(cuid())
+  examId               String
+  studentId            String
+  status               AttemptStatus   @default(in_progress)
+  timeSpentSeconds     Int             @default(0)
+  score                Decimal         @default(0.0) @db.Decimal(6, 1)
+  maxScore             Decimal         @default(0.0) @db.Decimal(6, 1)
+  percentage           Decimal         @default(0.0) @db.Decimal(5, 1)
+  passed               Boolean         @default(false)
+  topicScoresJson      Json?
+  integrityEventsCount Int             @default(0)
+  tabSwitches          Int             @default(0)
+  adaptiveSummary      String          @default("") @db.Text
+  manualReviewPending  Boolean         @default(false)
+  overrideReason       String?         @db.VarChar(300)
+  startedAt            DateTime        @default(now())
+  submittedAt          DateTime?
+  updatedAt            DateTime        @updatedAt
+
+  exam                 Exam            @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student              User            @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  answers              AttemptAnswer[]
+  proctorLogs          ProctorLog[]
+
+  @@index([examId, studentId])
+  @@index([status])
+}
+
+model AttemptAnswer {
+  id              String      @id @default(cuid())
+  attemptId       String
+  questionId      String
+  selectedIndex   Int?
+  selectedIndices Json?
+  textAnswer      String?     @db.Text
+  flagged         Boolean     @default(false)
+  earnedPoints    Decimal     @default(0.0) @db.Decimal(6, 1)
+  feedback        String?     @db.Text
+  manuallyGraded  Boolean     @default(false)
+  gradedBy        String?     @db.VarChar(120)
+  updatedAt       DateTime    @updatedAt
+
+  attempt         ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question        Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+}
+
+model ProctorLog {
+  id         String          @id @default(cuid())
+  attemptId  String
+  studentId  String
+  eventType  String          @db.VarChar(48)
+  severity   ProctorSeverity @default(info)
+  details    String          @db.VarChar(500)
+  createdAt  DateTime        @default(now())
+
+  attempt    ExamAttempt     @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  student    User            @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId])
+  @@index([studentId])
+}
+
+model StudyMaterial {
+  id            String   @id @default(cuid())
+  title         String   @db.VarChar(160)
+  subjectId     String?
+  subjectName   String   @db.VarChar(80)
+  fileName      String   @db.VarChar(180)
+  mimeType      String   @db.VarChar(100)
+  sizeBytes     Int
+  pageCount     Int      @default(1)
+  extractedText String   @db.LongText
+  chunksJson    Json?
+  uploadedById  String
+  isDemo        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  subject       Subject? @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  uploadedBy    User     @relation(fields: [uploadedById], references: [id], onDelete: Cascade)
+}
+
+model StudyPlan {
+  id                  String          @id @default(cuid())
+  studentId           String
+  examId              String
+  summary             String          @db.Text
+  weakTopicsJson      Json
+  strongTopicsJson    Json
+  recommendationsJson Json
+  targetScore         Int             @default(85)
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  student             User            @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  exam                Exam            @relation(fields: [examId], references: [id], onDelete: Cascade)
+  tasks               StudyPlanTask[]
+
+  @@index([studentId])
+}
+
+model StudyPlanTask {
+  id          String    @id @default(cuid())
+  studyPlanId String
+  title       String    @db.VarChar(220)
+  topic       String    @db.VarChar(100)
+  dueDate     String    @db.VarChar(20)
+  completed   Boolean   @default(false)
+
+  studyPlan   StudyPlan @relation(fields: [studyPlanId], references: [id], onDelete: Cascade)
+
+  @@index([studyPlanId])
+}
+
+model Notification {
+  id            String   @id @default(cuid())
+  recipientId   String   @db.VarChar(128)
+  recipientRole String   @db.VarChar(20)
+  title         String   @db.VarChar(140)
+  message       String   @db.VarChar(600)
+  category      String   @db.VarChar(32)
+  readByJson    Json
+  createdById   String
+  createdAt     DateTime @default(now())
+
+  createdBy     User     @relation("NotificationSender", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([recipientId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  actorRole  UserRole
+  action     String   @db.VarChar(80)
+  targetType String   @db.VarChar(60)
+  targetId   String   @db.VarChar(128)
+  summary    String   @db.VarChar(500)
+  createdAt  DateTime @default(now())
+
+  actor      User     @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([actorId])
+  @@index([action])
+}

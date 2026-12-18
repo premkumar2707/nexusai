@@ -1,0 +1,8 @@
+{
+  "name": "ExamNexus AI",
+  "description": "Enterprise AI-powered examination, real-time proctoring, psychometric analytics, and adaptive learning ecosystem with Student, Faculty, and Admin portals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

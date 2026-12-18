@@ -1,0 +1,275 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account record storing RBAC role, academic identity (SRN, section), and PII (email). Strictly restricted to owner and Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["student", "faculty", "admin"] },
+        "department": { "type": "string", "maxLength": 100 },
+        "srn": { "type": "string", "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 40 },
+        "photoUrl": { "type": "string", "maxLength": 65000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "department", "createdAt", "updatedAt"]
+    },
+    "UserDirectoryEntry": {
+      "title": "UserDirectoryEntry",
+      "description": "Non-PII roster entry for faculty and admin dashboards without exposing private email addresses.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["student", "faculty", "admin"] },
+        "department": { "type": "string", "maxLength": 100 },
+        "srn": { "type": "string", "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 40 },
+        "photoUrl": { "type": "string", "maxLength": 65000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "department", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Examination specification authored by faculty and approved by admin before publishing to students.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "durationMinutes": { "type": "number" },
+        "passingScore": { "type": "number" },
+        "difficulty": { "type": "string", "enum": ["foundational", "intermediate", "advanced"] },
+        "status": { "type": "string", "enum": ["draft", "pending_approval", "published", "archived"] },
+        "approvalNotes": { "type": "string", "maxLength": 500 },
+        "approvedBy": { "type": "string", "maxLength": 120 },
+        "shuffleQuestions": { "type": "boolean" },
+        "shuffleOptions": { "type": "boolean" },
+        "proctoringEnabled": { "type": "boolean" },
+        "negativeMarking": { "type": "number" },
+        "resultsPublished": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "maxLength": 120 },
+        "questionCount": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "subject", "description", "durationMinutes", "passingScore",
+        "difficulty", "status", "shuffleQuestions", "proctoringEnabled",
+        "createdBy", "creatorName", "questionCount", "totalPoints", "createdAt", "updatedAt"
+      ]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Individual assessment item belonging to an exam subcollection supporting 6 question types and optional source citations.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "prompt": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "type": { "type": "string", "enum": ["mcq", "multi_select", "true_false", "fill_blank", "short_answer", "descriptive"] },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "number" },
+        "correctIndices": { "type": "array" },
+        "correctAnswerText": { "type": "string", "maxLength": 1000 },
+        "explanation": { "type": "string", "maxLength": 1500 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "section": { "type": "string", "maxLength": 80 },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "bloomLevel": { "type": "string", "enum": ["remember", "understand", "apply", "analyze", "evaluate", "create"] },
+        "points": { "type": "number" },
+        "orderIndex": { "type": "number" },
+        "aiGenerated": { "type": "boolean" },
+        "sourceDocument": { "type": "string", "maxLength": 160 },
+        "sourcePage": { "type": "string", "maxLength": 40 },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "examId", "prompt", "type", "options", "correctIndex", "correctAnswerText",
+        "explanation", "topic", "difficulty", "bloomLevel", "points", "orderIndex",
+        "aiGenerated", "createdBy", "createdAt"
+      ]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Student examination attempt, submitted answers, scoring metrics, manual review state, and integrity counters.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examTitle": { "type": "string", "maxLength": 160 },
+        "examSubject": { "type": "string", "maxLength": 80 },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["in_progress", "submitted", "graded"] },
+        "timeSpentSeconds": { "type": "number" },
+        "answers": { "type": "object" },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "percentage": { "type": "number" },
+        "passed": { "type": "boolean" },
+        "topicScores": { "type": "object" },
+        "integrityEventsCount": { "type": "number" },
+        "tabSwitches": { "type": "number" },
+        "adaptiveSummary": { "type": "string", "maxLength": 2000 },
+        "manualReviewPending": { "type": "boolean" },
+        "overrideReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "examId", "examTitle", "examSubject", "studentId", "studentName", "status",
+        "timeSpentSeconds", "answers", "score", "maxScore", "percentage", "passed",
+        "topicScores", "integrityEventsCount", "tabSwitches", "adaptiveSummary",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "ProctorLog": {
+      "title": "ProctorLog",
+      "description": "Immutable proctoring and integrity event log tied to an active student exam attempt.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "eventType": { "type": "string", "enum": ["session_started", "tab_switch", "window_blur", "fullscreen_exit", "copy_attempt", "session_submitted"] },
+        "severity": { "type": "string", "enum": ["info", "warning", "critical"] },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attemptId", "examId", "studentId", "studentName", "eventType", "severity", "details", "createdAt"]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "AI-generated adaptive study plan with editable student checklist tasks.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examTitle": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "weakTopics": { "type": "array" },
+        "strongTopics": { "type": "array" },
+        "recommendations": { "type": "array" },
+        "tasks": { "type": "array" },
+        "targetScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "studentId", "examId", "examTitle", "summary",
+        "weakTopics", "strongTopics", "recommendations", "targetScore", "createdAt"
+      ]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Uploaded PDF or syllabus study material with extracted text chunks used for source-grounded AI generation.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "sizeBytes": { "type": "number" },
+        "pageCount": { "type": "number" },
+        "extractedText": { "type": "string", "maxLength": 15000 },
+        "chunks": { "type": "array" },
+        "uploadedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploaderName": { "type": "string", "maxLength": 120 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "subject", "fileName", "mimeType", "sizeBytes", "pageCount",
+        "extractedText", "chunks", "uploadedBy", "uploaderName", "createdAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Role-scoped or user-targeted examination and platform notification.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientRole": { "type": "string", "enum": ["all", "student", "faculty", "admin"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "category": { "type": "string", "enum": ["exam", "result", "proctor", "announcement", "adaptive"] },
+        "readBy": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "recipientId", "recipientRole", "title", "message", "category",
+        "readBy", "createdBy", "creatorName", "createdAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative audit trail for governance and security review.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "actorRole": { "type": "string", "enum": ["student", "faculty", "admin"] },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorName", "actorRole", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with PII isolation and RBAC role storage."
+    },
+    "/userDirectory/{userId}": {
+      "schema": { "$ref": "#/entities/UserDirectoryEntry" },
+      "description": "Non-PII directory of users accessible by faculty and admin portals."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Examinations authored by faculty/admins; students can only read published exams."
+    },
+    "/exams/{examId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Subcollection of assessment questions gated by parent exam existence and status."
+    },
+    "/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Student exam attempts with strict ownership, state-transition guards, and faculty rubric evaluation."
+    },
+    "/proctorLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ProctorLog" },
+      "description": "Immutable integrity and proctoring event logs linked to real student attempts."
+    },
+    "/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlan" },
+      "description": "Adaptive learning plans with editable student study tasks."
+    },
+    "/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "Uploaded PDF/text course study materials with extracted text chunks."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Role-scoped and user-targeted notifications with read receipts."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit log records."
+    }
+  }
+}
