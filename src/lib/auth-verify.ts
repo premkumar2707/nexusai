@@ -13,11 +13,22 @@ interface CertCache {
 
 let certCache: CertCache | null = null;
 
-// Server-only HMAC signing secret (process.env.SESSION_SECRET with cryptographic in-memory fallback)
-const SERVER_SESSION_SECRET =
-  process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length >= 16
-    ? process.env.SESSION_SECRET.trim()
-    : crypto.randomBytes(32).toString('hex');
+// Server-only HMAC signing secret (must be identical across serverless instances)
+function resolveServerSessionSecret(): string {
+  if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length >= 16) {
+    return process.env.SESSION_SECRET.trim();
+  }
+  const stableSeed =
+    process.env.SUPABASE_SECRET_KEY?.trim() ||
+    process.env.GEMINI_API_KEY?.trim() ||
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (stableSeed) {
+    return crypto.createHmac('sha256', stableSeed).update('examnexus-server-session-v1').digest('hex');
+  }
+  return crypto.randomBytes(32).toString('hex');
+}
+
+const SERVER_SESSION_SECRET = resolveServerSessionSecret();
 
 export interface VerifiedAuthUser {
   uid: string;
